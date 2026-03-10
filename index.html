@@ -5,20 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>С Днём Рождения!</title>
 
-<!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
 
 <style>
 
-/* Общие стили */
 body{
 margin:0;
 font-family:'Montserrat',sans-serif;
-background:#f8f8f8;
+background:linear-gradient(270deg,#ffd6e7,#ffffff,#ffe4c4);
+background-size:600% 600%;
+animation:bgMove 20s ease infinite;
 color:#333;
+overflow-x:hidden;
 }
 
-/* Hero section */
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+section{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* HERO */
 
 .hero{
 height:100vh;
@@ -27,104 +45,100 @@ flex-direction:column;
 justify-content:center;
 align-items:center;
 text-align:center;
-background:linear-gradient(135deg,#f5f5f5,#ffffff);
-overflow:hidden;
+position:relative;
 }
 
 .hero h1{
-font-size:60px;
+font-size:64px;
 margin:0;
-animation:fadeIn 2s ease;
 }
 
 .hero p{
-font-size:20px;
-opacity:0.7;
+font-size:22px;
+opacity:0.8;
 }
 
-/* Сердце */
-
 .heart{
-font-size:40px;
-animation:pulse 1.5s infinite;
-margin-top:20px;
+font-size:50px;
+animation:pulse 1.6s infinite;
 }
 
 @keyframes pulse{
 0%{transform:scale(1)}
-50%{transform:scale(1.2)}
+50%{transform:scale(1.3)}
 100%{transform:scale(1)}
 }
 
-@keyframes fadeIn{
-from{opacity:0;transform:translateY(30px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-/* Поздравление */
+/* MESSAGE */
 
 .message{
-padding:80px 20px;
-max-width:700px;
+max-width:750px;
 margin:auto;
+padding:80px 20px;
 text-align:center;
+font-size:18px;
 line-height:1.8;
 }
 
-/* Галерея */
+/* GALLERY */
 
 .gallery{
-padding:60px 20px;
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px;
-max-width:900px;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+padding:60px 20px;
+max-width:1000px;
 margin:auto;
 }
 
-.photo{
-background:#ddd;
-height:220px;
-border-radius:10px;
-position:relative;
+.card{
+background:white;
+border-radius:14px;
 overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
 transition:0.4s;
 }
 
-.photo:hover{
-transform:scale(1.05);
+.card:hover{
+transform:translateY(-8px) scale(1.03);
+}
+
+.photo{
+height:220px;
+background-size:cover;
+background-position:center;
 }
 
 .caption{
+padding:15px;
 text-align:center;
-margin-top:8px;
 font-size:14px;
-opacity:0.7;
+opacity:0.8;
 }
 
-/* Кнопка */
+/* BUTTON */
 
 .center{
 text-align:center;
-padding:50px;
+padding:60px;
 }
 
 button{
-padding:15px 35px;
+padding:16px 40px;
 border:none;
-border-radius:30px;
-background:#222;
-color:white;
-font-size:16px;
+border-radius:40px;
+font-size:18px;
 cursor:pointer;
+background:linear-gradient(45deg,#ff6fa5,#ff9a9e);
+color:white;
 transition:0.3s;
 }
 
 button:hover{
-background:#444;
+transform:scale(1.08);
 }
 
-/* Модальное окно */
+/* MODAL */
 
 .modal{
 display:none;
@@ -141,58 +155,48 @@ align-items:center;
 .modal-content{
 background:white;
 padding:40px;
-border-radius:10px;
-text-align:center;
+border-radius:14px;
 max-width:400px;
-animation:fadeIn 0.5s;
+text-align:center;
+position:relative;
+animation:popup 0.5s;
+}
+
+@keyframes popup{
+from{transform:scale(0.7);opacity:0}
+to{transform:scale(1);opacity:1}
 }
 
 .close{
-cursor:pointer;
-font-size:22px;
 position:absolute;
-top:15px;
-right:20px;
+right:15px;
+top:10px;
+cursor:pointer;
+font-size:20px;
 }
 
-/* Конфетти */
+/* PARTICLES */
 
-.confetti{
+.particle{
 position:fixed;
-width:8px;
-height:8px;
-background:red;
-top:-10px;
+top:-20px;
+font-size:20px;
 animation:fall linear forwards;
+opacity:0.7;
 }
 
 @keyframes fall{
 to{
-transform:translateY(100vh) rotate(360deg);
+transform:translateY(110vh) rotate(360deg);
 }
 }
 
-/* Footer */
+/* FOOTER */
 
 footer{
 text-align:center;
-padding:20px;
-font-size:14px;
-opacity:0.6;
-}
-
-/* Адаптивность */
-
-@media(max-width:600px){
-
-.hero h1{
-font-size:36px;
-}
-
-.hero p{
-font-size:16px;
-}
-
+padding:25px;
+opacity:0.7;
 }
 
 </style>
@@ -200,113 +204,118 @@ font-size:16px;
 
 <body>
 
-<!-- Hero -->
 <section class="hero">
 <h1>С Днём Рождения, Мама!</h1>
-<p>Самый дорогой человек</p>
+<p>Самый дорогой человек в моей жизни</p>
 <div class="heart">❤️</div>
 </section>
 
-<!-- Поздравление -->
 <section class="message">
 
 <p>
 Мама, поздравляю тебя с днём рождения!  
-Ты самый важный человек в моей жизни.  
-Я благодарен за твою заботу, тепло и любовь.  
-Пусть в твоей жизни всегда будет спокойствие, радость и много красивых моментов.  
-Пусть каждый день будет таким же светлым и гармоничным, как ты любишь — в простоте, тепле и уюте.  
+Спасибо за твою заботу, терпение и любовь.  
+Пусть в твоей жизни всегда будет радость, спокойствие и много счастливых дней.  
+Пусть каждый новый день приносит тепло, улыбки и приятные моменты.  
 
-С любовью, твой сын ❤️
+Я очень тебя люблю ❤️
 </p>
 
 </section>
 
-<!-- Галерея -->
 <section class="gallery">
 
-<div>
-<div class="photo"></div>
+<div class="card">
+<div class="photo" style="background-image:url('photo1.jpg')"></div>
 <div class="caption">Наше счастливое воспоминание</div>
 </div>
 
-<div>
-<div class="photo"></div>
-<div class="caption">Ещё один тёплый момент</div>
+<div class="card">
+<div class="photo" style="background-image:url('photo2.jpg')"></div>
+<div class="caption">Тёплый семейный момент</div>
 </div>
 
-<div>
-<div class="photo"></div>
-<div class="caption">Семейное фото</div>
-</div>
-
-<div>
-<div class="photo"></div>
+<div class="card">
+<div class="photo" style="background-image:url('photo3.jpg')"></div>
 <div class="caption">Особенный день</div>
+</div>
+
+<div class="card">
+<div class="photo" style="background-image:url('photo4.jpg')"></div>
+<div class="caption">Семья ❤️</div>
 </div>
 
 </section>
 
-<!-- Кнопка -->
 <div class="center">
-<button onclick="showGift()">Нажми меня 🎁</button>
+<button onclick="openGift()">Открыть подарок 🎁</button>
 </div>
 
-<!-- Модальное окно -->
 <div class="modal" id="modal">
 <div class="modal-content">
-<span class="close" onclick="closeModal()">✖</span>
+
+<span class="close" onclick="closeGift()">✖</span>
 
 <h2>Главное пожелание</h2>
 
-Մամաս, [10.03.2026 14:16]
 <p>
 Мама, будь всегда здоровой, счастливой и улыбайся как можно чаще.  
 Ты заслуживаешь только самого лучшего!  
-Я тебя очень люблю ❤️
 </p>
 
 </div>
 </div>
 
-<!-- Footer -->
 <footer>
-Сделано с любовью от сына • <span id="year"></span>
+С любовью от сына • <span id="year"></span>
 </footer>
 
 <script>
 
-/* Текущий год */
-document.getElementById("year").innerText = new Date().getFullYear();
+/* текущий год */
+document.getElementById("year").innerText=new Date().getFullYear();
 
-/* Открытие подарка */
-function showGift(){
+/* анимация появления блоков */
 
+const sections=document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+let top=sec.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+});
+
+/* подарок */
+
+function openGift(){
 document.getElementById("modal").style.display="flex";
-createConfetti();
-
+createParticles();
 }
 
-/* Закрыть */
-function closeModal(){
+function closeGift(){
 document.getElementById("modal").style.display="none";
 }
 
-/* Конфетти */
-function createConfetti(){
+/* падающие сердца */
 
-for(let i=0;i<80;i++){
+function createParticles(){
 
-let confetti=document.createElement("div");
-confetti.classList.add("confetti");
+for(let i=0;i<60;i++){
 
-confetti.style.left=Math.random()*100+"vw";
-confetti.style.backgroundColor = "hsl(" + Math.random()*360 + ",70%,60%)";
-confetti.style.animationDuration=(Math.random()*3+2)+"s";
+let p=document.createElement("div");
+p.classList.add("particle");
 
-document.body.appendChild(confetti);
+p.innerText="❤️";
 
-setTimeout(()=>{confetti.remove()},5000);
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(p);
+
+setTimeout(()=>{p.remove()},6000);
 
 }
 
@@ -316,14 +325,3 @@ setTimeout(()=>{confetti.remove()},5000);
 
 </body>
 </html>
-
-
-
-<div class="photo" style="background-image:url('photo1.jpg'); background-size:cover;"></div>
-
-2. Текст поздравления
-
-
-3. Имя (Мама → любое)
-
-
