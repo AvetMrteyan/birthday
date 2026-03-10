@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>С Днём Рождения!</title>
+<title>С Днём Рождения, Мама</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
 
@@ -11,29 +11,10 @@
 
 body{
 margin:0;
-font-family:'Montserrat',sans-serif;
-background:linear-gradient(270deg,#ffd6e7,#ffffff,#ffe4c4);
-background-size:600% 600%;
-animation:bgMove 20s ease infinite;
+font-family:Montserrat;
+background:linear-gradient(135deg,#ffe6f0,#ffffff);
 color:#333;
 overflow-x:hidden;
-}
-
-@keyframes bgMove{
-0%{background-position:0% 50%}
-50%{background-position:100% 50%}
-100%{background-position:0% 50%}
-}
-
-section{
-opacity:0;
-transform:translateY(40px);
-transition:1s;
-}
-
-section.show{
-opacity:1;
-transform:translateY(0);
 }
 
 /* HERO */
@@ -45,11 +26,10 @@ flex-direction:column;
 justify-content:center;
 align-items:center;
 text-align:center;
-position:relative;
 }
 
 .hero h1{
-font-size:64px;
+font-size:60px;
 margin:0;
 }
 
@@ -59,8 +39,8 @@ opacity:0.8;
 }
 
 .heart{
-font-size:50px;
-animation:pulse 1.6s infinite;
+font-size:48px;
+animation:pulse 1.5s infinite;
 }
 
 @keyframes pulse{
@@ -75,45 +55,53 @@ animation:pulse 1.6s infinite;
 max-width:750px;
 margin:auto;
 padding:80px 20px;
-text-align:center;
 font-size:18px;
+text-align:center;
 line-height:1.8;
 }
 
-/* GALLERY */
+/* BOOK */
 
-.gallery{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:25px;
-padding:60px 20px;
-max-width:1000px;
+.book-section{
+padding:80px 20px;
+text-align:center;
+}
+
+.book{
+width:340px;
+height:440px;
 margin:auto;
+position:relative;
+perspective:2000px;
 }
 
-.card{
-background:white;
-border-radius:14px;
-overflow:hidden;
-box-shadow:0 10px 25px rgba(0,0,0,0.1);
-transition:0.4s;
+.page{
+position:absolute;
+width:100%;
+height:100%;
+background:#fffdf6;
+border-radius:8px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+transform-origin:left;
+transition:transform 1s;
+cursor:pointer;
+display:flex;
+flex-direction:column;
 }
 
-.card:hover{
-transform:translateY(-8px) scale(1.03);
-}
-
-.photo{
-height:220px;
-background-size:cover;
-background-position:center;
+.page img{
+width:100%;
+height:320px;
+object-fit:cover;
 }
 
 .caption{
 padding:15px;
-text-align:center;
-font-size:14px;
-opacity:0.8;
+font-size:15px;
+}
+
+.page.flipped{
+transform:rotateY(-180deg);
 }
 
 /* BUTTON */
@@ -124,18 +112,18 @@ padding:60px;
 }
 
 button{
-padding:16px 40px;
+padding:16px 36px;
 border:none;
-border-radius:40px;
+border-radius:30px;
 font-size:18px;
-cursor:pointer;
 background:linear-gradient(45deg,#ff6fa5,#ff9a9e);
 color:white;
+cursor:pointer;
 transition:0.3s;
 }
 
 button:hover{
-transform:scale(1.08);
+transform:scale(1.1);
 }
 
 /* MODAL */
@@ -155,15 +143,15 @@ align-items:center;
 .modal-content{
 background:white;
 padding:40px;
-border-radius:14px;
-max-width:400px;
+border-radius:10px;
+max-width:420px;
 text-align:center;
 position:relative;
-animation:popup 0.5s;
+animation:popup .4s;
 }
 
 @keyframes popup{
-from{transform:scale(0.7);opacity:0}
+from{transform:scale(.6);opacity:0}
 to{transform:scale(1);opacity:1}
 }
 
@@ -175,23 +163,21 @@ cursor:pointer;
 font-size:20px;
 }
 
-/* PARTICLES */
+/* CONFETTI */
 
-.particle{
+.confetti{
 position:fixed;
-top:-20px;
-font-size:20px;
+width:8px;
+height:8px;
+top:-10px;
 animation:fall linear forwards;
-opacity:0.7;
 }
 
 @keyframes fall{
 to{
-transform:translateY(110vh) rotate(360deg);
+transform:translateY(100vh) rotate(360deg);
 }
 }
-
-/* FOOTER */
 
 footer{
 text-align:center;
@@ -214,35 +200,41 @@ opacity:0.7;
 
 <p>
 Мама, поздравляю тебя с днём рождения!  
-Спасибо за твою заботу, терпение и любовь.  
-Пусть в твоей жизни всегда будет радость, спокойствие и много счастливых дней.  
-Пусть каждый новый день приносит тепло, улыбки и приятные моменты.  
+Спасибо за твою заботу, любовь и поддержку.  
+Пусть каждый день приносит радость, тепло и улыбки.  
+Пусть в твоей жизни будет много счастливых моментов.  
 
-Я очень тебя люблю ❤️
+Я тебя очень люблю ❤️
 </p>
 
 </section>
 
-<section class="gallery">
+<section class="book-section">
 
-<div class="card">
-<div class="photo" style="background-image:url('photo1.jpg')"></div>
+<h2>Наши воспоминания</h2>
+
+<div class="book">
+
+<div class="page" onclick="flip(this)">
+<img src="photo1.jpg">
 <div class="caption">Наше счастливое воспоминание</div>
 </div>
 
-<div class="card">
-<div class="photo" style="background-image:url('photo2.jpg')"></div>
+<div class="page" onclick="flip(this)">
+<img src="photo2.jpg">
 <div class="caption">Тёплый семейный момент</div>
 </div>
 
-<div class="card">
-<div class="photo" style="background-image:url('photo3.jpg')"></div>
+<div class="page" onclick="flip(this)">
+<img src="photo3.jpg">
 <div class="caption">Особенный день</div>
 </div>
 
-<div class="card">
-<div class="photo" style="background-image:url('photo4.jpg')"></div>
+<div class="page" onclick="flip(this)">
+<img src="photo4.jpg">
 <div class="caption">Семья ❤️</div>
+</div>
+
 </div>
 
 </section>
@@ -260,7 +252,7 @@ opacity:0.7;
 
 <p>
 Мама, будь всегда здоровой, счастливой и улыбайся как можно чаще.  
-Ты заслуживаешь только самого лучшего!  
+Ты заслуживаешь только самого лучшего!
 </p>
 
 </div>
@@ -272,50 +264,46 @@ opacity:0.7;
 
 <script>
 
-/* текущий год */
+/* год */
+
 document.getElementById("year").innerText=new Date().getFullYear();
 
-/* анимация появления блоков */
+/* перелистывание */
 
-const sections=document.querySelectorAll("section");
-
-window.addEventListener("scroll",()=>{
-sections.forEach(sec=>{
-let top=sec.getBoundingClientRect().top;
-if(top<window.innerHeight-100){
-sec.classList.add("show");
+function flip(page){
+page.classList.toggle("flipped");
 }
-});
-});
 
 /* подарок */
 
 function openGift(){
 document.getElementById("modal").style.display="flex";
-createParticles();
+confetti();
 }
 
 function closeGift(){
 document.getElementById("modal").style.display="none";
 }
 
-/* падающие сердца */
+/* конфетти */
 
-function createParticles(){
+function confetti(){
 
-for(let i=0;i<60;i++){
+for(let i=0;i<80;i++){
 
-let p=document.createElement("div");
-p.classList.add("particle");
+let c=document.createElement("div");
 
-p.innerText="❤️";
+c.className="confetti";
 
-p.style.left=Math.random()*100+"vw";
-p.style.animationDuration=(Math.random()*3+3)+"s";
+c.style.left=Math.random()*100+"vw";
 
-document.body.appendChild(p);
+c.style.background=`hsl(${Math.random()*360},70%,60%)`;
 
-setTimeout(()=>{p.remove()},6000);
+c.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{c.remove()},5000);
 
 }
 
